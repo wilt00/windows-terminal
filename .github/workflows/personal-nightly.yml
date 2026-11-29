@@ -20,12 +20,25 @@ jobs:
       personal_sha: ${{ steps.metadata.outputs.personal_sha }}
       package_version: ${{ steps.metadata.outputs.package_version }}
     steps:
+      # GITHUB_TOKEN can never be granted the `workflows` permission, so it cannot
+      # push upstream commits that touch .github/workflows. The sync pushes with a
+      # fine-grained PAT (this repository only; Contents and Workflows: read/write).
+      - name: Require sync token
+        shell: bash
+        env:
+          NIGHTLY_SYNC_TOKEN: ${{ secrets.NIGHTLY_SYNC_TOKEN }}
+        run: |
+          if [ -z "$NIGHTLY_SYNC_TOKEN" ]; then
+            echo '::error::NIGHTLY_SYNC_TOKEN must be configured as a repository secret (fine-grained PAT with Contents and Workflows read/write on this repository).'
+            exit 1
+          fi
+
       - name: Check out personal
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: personal
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.NIGHTLY_SYNC_TOKEN }}
 
       - name: Mirror upstream main and update personal
         id: metadata
