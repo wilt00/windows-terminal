@@ -330,8 +330,8 @@
         },
         "size": {
           "default": 12,
-          "description": "Size of the font in points.",
-          "minimum": 1,
+          "description": "Size of the font in points. To achieve font sizing in the style of the Windows Console set this to 0 and cellHeight to e.g. \"16px\".",
+          "minimum": 0,
           "type": "number"
         },
         "weight": {
@@ -2377,7 +2377,7 @@
           ]
         },
         "keys": {
-          "description": "Defines the key combinations used to call the command. It must be composed of...\n -any number of modifiers (ctrl/alt/shift)\n -a non-modifier key",
+          "description": "A single key combination, such as ctrl+shift+v. To bind multiple shortcuts to the same action, add a separate keybinding for each shortcut with the same id.",
           "oneOf": [
             {
               "$ref": "#/$defs/KeyChordSegment"
@@ -2387,6 +2387,7 @@
                 "$ref": "#/$defs/KeyChordSegment"
               },
               "minItems": 1,
+              "maxItems": 1,
               "type": "array"
             }
           ]
@@ -3139,7 +3140,7 @@
           "type": "number",
           "description": "[Deprecated] Replaced with the \"size\" setting within the \"font\" object.",
           "default": 12,
-          "minimum": 1,
+          "minimum": 0,
           "deprecated": true
         },
         "fontWeight": {
